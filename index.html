@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Geospatial Digital Twin | Flood Simulation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/Aqua-City-Twin/assets/index-DVW--ZG7.js"></script>
+  <link rel="stylesheet" crossorigin href="/Aqua-City-Twin/assets/index-BRXL7HuV.css">
+</head>
+
+<body class="dark-theme">
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen-container active">
+        <div class="glass-panel">
+            <h1 class="glow-text">GeoTwin Access</h1>
+            <p class="subtitle">Secure Node Authentication</p>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Operator ID</label>
+                    <input type="text" id="username" required autocomplete="off">
+                </div>
+                <div class="input-group" style="position: relative;">
+                    <label for="password">Passcode</label>
+                    <input type="password" id="password" required>
+                    <span id="toggle-password" class="eye-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </span>
+                </div>
+                <p id="error-msg" class="error-text hidden">Invalid credentials.</p>
+                <button type="submit" class="btn-primary">INITIALIZE CONNECTION</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application Dashboard -->
+    <div id="dashboard-screen" class="screen-container hidden">
+        <header class="glass-header">
+            <div class="logo">FloodSim <span class="badge">WebXR Engine</span></div>
+            <div class="header-controls">
+                <span id="user-display">Operator: Admin</span>
+                <button id="logout-btn" class="btn-secondary">Disconnect</button>
+            </div>
+        </header>
+
+        <main class="dashboard-layout">
+            <!-- Sidebar Controls -->
+            <aside class="glass-sidebar">
+                <h3>Simulation Parameters</h3>
+
+                <div class="control-group">
+                    <label>Region Select</label>
+                    <select id="region-select" class="glass-select">
+                        <option value="city">City (Urban)</option>
+                        <option value="mines">Mines (Mining)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Water Level (+ Meters)</label>
+                    <div class="slider-container">
+                        <input type="range" id="water-slider" min="0" max="15" value="0" step="0.5">
+                        <span id="water-value" class="tech-value">0.0m</span>
+                    </div>
+                </div>
+
+                <div class="control-group toggle-group">
+                    <label>Passthrough Mode (MR)</label>
+                    <label class="switch">
+                        <input type="checkbox" id="mr-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <button id="run-drill-btn" class="btn-primary" style="margin-top: 1rem;">EXECUTE EVAC DRILL</button>
+            </aside>
+
+            <!-- Viewer Area (Simulates the Unity WebGL/A-Frame View) -->
+            <section class="viewer-container glass-viewer">
+                <div class="canvas-wrapper" id="canvas-wrapper">
+                    <!-- Three.js will inject here, or iframe. For demonstration, we'll draw a simulated 3D node -->
+                    <div class="loading-overlay hidden" id="sim-loading">
+                        <div class="spinner"></div>
+                        <p>Streaming 3D Map Tiles...</p>
+                    </div>
+                    <!-- 3D Viewport canvas -->
+                    <canvas id="simulation-canvas"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script tags -->
+</body>
+
+</html>
